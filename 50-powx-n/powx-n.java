@@ -1,18 +1,18 @@
 class Solution {
+    private double pow(double x, long n){
+        if(n==0) return 1;
+        double ans = pow(x,n/2);
+
+        if(n%2 == 0)
+          return ans*ans;
+        else
+          return x*ans*ans;
+    }
     public double myPow(double x, int n) {
-        long N=n;
-        if(N<0) {
-            x = 1/x;
-            N=-N;
-        }
-        double result = 1;
-        while(N> 0)
-        {
-            if((N%2)==1)
-            result*=x;
-            x*=x;
-            N/=2;
-        }
-        return result;
+       long N = n;
+       if(N<0){
+        return 1.0/pow(x,N);
+       }
+       return pow(x,N);
     }
 }
